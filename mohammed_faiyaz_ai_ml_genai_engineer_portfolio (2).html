@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammed Faiyaz | AI/ML &amp; GenAI Engineer</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#0a0d14',
+            cardSurface: '#111827',
+            borderSlate: '#1f2937',
+            accentCyan: '#38bdf8',
+            accentIndigo: '#818cf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #0a0d14;
+      --card-surface: #111827;
+      --border-slate: #1f2937;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated grid background for Hero */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129, 140, 248, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 50%, transparent 100%);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-18px) scale(1.04); }
+    }
+
+    .orb-float {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .orb-float-delayed {
+      animation: floatSlow 11s ease-in-out infinite reverse;
+    }
+
+    /* Glassmorphism Navbar */
+    .glass-nav {
+      background: rgba(10, 13, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.85);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gradient text utility */
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Active nav link underline */
+    .nav-link.active {
+      color: #38bdf8;
+    }
+
+    /* Profile Portrait Crop from Wide Banner */
+    .hero-portrait-img {
+    /* Profile Portrait Crop from Square Headshot */
+    .hero-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0d14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-bgBase text-slate-200 antialiased selection:bg-accentCyan/25 selection:text-white">
+
+  <!-- Sticky Glassmorphism Navbar -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="font-display font-bold text-lg tracking-tight text-white flex items-center gap-2 group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-accentCyan to-accentIndigo flex items-center justify-center text-bgBase font-mono font-bold text-sm shadow-lg shadow-accentCyan/20">
+          MF
+        </span>
+        <span class="group-hover:text-accentCyan transition-colors">Mohammed Faiyaz</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#about" class="nav-link hover:text-accentCyan transition-colors">About</a>
+        <a href="#experience" class="nav-link hover:text-accentCyan transition-colors">Experience</a>
+        <a href="#projects" class="nav-link hover:text-accentCyan transition-colors">Projects</a>
+        <a href="#skills" class="nav-link hover:text-accentCyan transition-colors">Skills</a>
+        <a href="#education" class="nav-link hover:text-accentCyan transition-colors">Education</a>
+        <a href="#contact" class="nav-link hover:text-accentCyan transition-colors">Contact</a>
+        <div class="flex items-center gap-2 pl-2 border-l border-borderSlate">
+          <a href="https://www.linkedin.com/in/mohammed-faiyaz/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+             class="p-2 rounded-lg text-slate-300 hover:text-accentCyan hover:bg-cardSurface transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/MOHAMMED-FAIYAZ86900" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+             class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-cardSurface transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        aria-label="Toggle Menu"
+        class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-borderSlate bg-bgBase/95 backdrop-blur-xl px-4 py-4 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-cardSurface hover:text-accentCyan">About</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-cardSurface hover:text-accentCyan">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-cardSurface hover:text-accentCyan">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-cardSurface hover:text-accentCyan">Skills</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-cardSurface hover:text-accentCyan">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-accentCyan font-semibold hover:bg-cardSurface">Contact</a>
+      <div class="flex items-center gap-3 pt-2 px-3 border-t border-borderSlate">
+        <a href="https://www.linkedin.com/in/mohammed-faiyaz/" target="_blank" rel="noopener noreferrer" class="text-sm text-accentCyan hover:underline">LinkedIn</a>
+        <span class="text-slate-600">•</span>
+        <a href="https://github.com/MOHAMMED-FAIYAZ86900" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-white">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
+      <!-- Animated Grid & Glow Orbs -->
+      <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+      <div class="orb-float absolute top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-accentCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="orb-float-delayed absolute bottom-12 -right-24 w-72 h-72 sm:w-96 sm:h-96 bg-accentIndigo/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cardSurface/90 border border-borderSlate text-xs sm:text-sm font-mono text-slate-300 mb-6 shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              Available for AI/ML, GenAI &amp; AI Filmmaking Roles
+            </div>
+
+            <!-- Heading -->
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-4">
+              Hi, I'm <span class="gradient-text">Mohammed Faiyaz</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="font-mono text-sm sm:text-base lg:text-lg font-medium text-accentCyan mb-6">
+              Generative AI Engineer | AI/ML Developer
+            </p>
+
+            <!-- Short Bio -->
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+              B.E. in AI &amp; ML (RVCE '25, First Class with Distinction) with industry experience building production-oriented LLM workflows, Python/FastAPI backends, computer vision models, and cinematic multi-shot AI video pipelines.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
+              <a
+                href="#projects"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentIndigo text-bgBase font-semibold text-sm sm:text-base shadow-lg shadow-accentCyan/20 hover:opacity-95 hover:-translate-y-0.5 transition-all"
+              >
+                View Projects
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfNWuOLSvTVaomzeM_eBqRcDF8TqVpvhuOEK-HbI6Fg-yl4kw/viewform?usp=publish-editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-cardSurface border border-accentCyan/60 text-accentCyan font-semibold text-sm sm:text-base hover:bg-accentCyan/10 hover:-translate-y-0.5 transition-all"
+              >
+                Open Contact Form
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Social Links Row -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a href="https://www.linkedin.com/in/mohammed-faiyaz/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cardSurface border border-borderSlate text-slate-200 text-xs sm:text-sm font-medium hover:border-accentCyan/60 hover:text-accentCyan transition-all">
+                <svg class="w-4 h-4 text-accentCyan" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/MOHAMMED-FAIYAZ86900" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cardSurface border border-borderSlate text-slate-300 text-xs sm:text-sm font-medium hover:border-accentCyan/50 hover:text-white transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                GitHub
+              </a>
+              <a href="https://hashnode.com/@mohammedfaiyaz90086" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cardSurface border border-borderSlate text-slate-300 text-xs sm:text-sm font-medium hover:border-accentCyan/50 hover:text-white transition-all">
+                <svg class="w-4 h-4 text-accentIndigo" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M22.351 8.019l-6.37-6.37a5.63 5.63 0 0 0-7.962 0l-6.37 6.37a5.63 5.63 0 0 0 0 7.962l6.37 6.37a5.63 5.63 0 0 0 7.962 0l6.37-6.37a5.63 5.63 0 0 0 0-7.962zM12 15.953a3.953 3.953 0 1 1 0-7.906 3.953 3.953 0 0 1 0 7.906z" />
+                </svg>
+                Hashnode
+              </a>
+              <a href="https://drive.google.com/drive/folders/1Z8N2wfH-epGBQIGDnKQIA1O6nioemhjp?usp=sharing" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cardSurface border border-borderSlate text-slate-300 text-xs sm:text-sm font-medium hover:border-accentCyan/50 hover:text-white transition-all">
+                <svg class="w-4 h-4 text-accentCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                AI Film Portfolio
+              </a>
+              <a href="mailto:faiyaz562000@gmail.com"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cardSurface border border-borderSlate text-slate-300 text-xs sm:text-sm font-medium hover:border-accentCyan/50 hover:text-white transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                Email
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Portrait Frame -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80">
+              <!-- Subtle Glowing Backdrop -->
+              <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-accentCyan via-accentIndigo to-accentCyan opacity-35 blur-xl"></div>
+              <!-- Gradient Border Ring -->
+              <div class="relative w-full h-full p-1 rounded-full bg-gradient-to-tr from-accentCyan via-accentIndigo to-sky-400 shadow-2xl">
+                <div class="relative w-full h-full rounded-full overflow-hidden bg-cardSurface flex items-center justify-center">
+                  <!-- Portrait Image -->
+                  <img
+                    src="Gemini_Generated_Image_225fdbbe0d1eee40.png"
+                    alt="Mohammed Faiyaz"
+                    class="hero-portrait-img"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <!-- Graceful Fallback Monogram -->
+                  <div class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-bgBase text-center select-none">
+                    <span class="font-display text-6xl font-extrabold gradient-text tracking-tight">MF</span>
+                    <span class="font-mono text-xs text-slate-400 mt-2">Mohammed Faiyaz</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Floating Badge -->
+              <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-bgBase/95 border border-borderSlate shadow-xl whitespace-nowrap">
+                <span class="font-mono text-xs font-medium text-accentCyan">RVCE AI &amp; ML '25</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Technical Skills Section -->
+    <section id="skills" class="py-20 border-t border-borderSlate/60 bg-slate-950/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs sm:text-sm text-accentCyan uppercase tracking-widest mb-2">02. Technical Skills</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Tools, Frameworks &amp; Workflows</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Category 1 -->
+          <div class="reveal p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentCyan/40 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2 rounded-lg bg-accentCyan/10 text-accentCyan">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">AI / ML &amp; Deep Learning</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Python</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Machine Learning</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Deep Learning</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Computer Vision</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">NLP</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">CNNs</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">PyTorch</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">TensorFlow</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">NumPy</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Pandas</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Scikit-Learn</span>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="reveal p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentIndigo/40 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2 rounded-lg bg-accentIndigo/10 text-accentIndigo">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Generative AI &amp; LLMs</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">LangChain</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">LangGraph</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Gemini 2.5 Flash</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Groq LLM</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Prompt Engineering</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">RAG</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Model Evaluation</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Multi-Agent Workflows</span>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="reveal p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentCyan/40 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2 rounded-lg bg-accentCyan/10 text-accentCyan">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Backend &amp; DevOps</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">FastAPI</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">REST APIs</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">React</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Docker</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Git</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">GitHub Actions</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">JSON</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">SQL</span>
+            </div>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="reveal p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentIndigo/40 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2 rounded-lg bg-accentIndigo/10 text-accentIndigo">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">AI Video &amp; Creative Pipelines</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">ComfyUI</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Stable Diffusion</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Multi-Shot AI Video Generation</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Structured Prompting</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Reference Sheet Continuity</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">Production Documentation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experience Timeline -->
+    <section id="experience" class="py-20 border-t border-borderSlate/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs sm:text-sm text-accentCyan uppercase tracking-widest mb-2">03. Experience</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Professional Journey</h2>
+        </div>
+
+        <div class="relative border-l border-borderSlate ml-3 sm:ml-6 space-y-10 pl-8 sm:pl-10">
+          <!-- Role 1 -->
+          <div class="reveal relative">
+            <span class="absolute -left-[41px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-accentCyan ring-4 ring-bgBase"></span>
+            <div class="p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentCyan/40 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white">GenAI &amp; Prompt Engineer</h3>
+                  <p class="text-accentCyan font-medium text-sm">Galleri5 – Collective Artists Network</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-300 w-fit">
+                  Apr 2026 – Sep 2026
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-slate-300 text-sm sm:text-base leading-relaxed list-disc list-inside marker:text-accentCyan">
+                <li>Built Python-based AI applications and FastAPI services for generative media and LLM workflows.</li>
+                <li>Optimized structured prompts and multi-step LangChain pipelines to improve output consistency and reliability.</li>
+                <li>Collaborated with engineering and creative teams to test, debug, and integrate AI APIs into internal tools.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="reveal relative">
+            <span class="absolute -left-[41px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-accentIndigo ring-4 ring-bgBase"></span>
+            <div class="p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentIndigo/40 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white">Lead Instructor &amp; Operator</h3>
+                  <p class="text-accentIndigo font-medium text-sm">Faiyaz Computers</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-300 w-fit">
+                  May 2026
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-slate-300 text-sm sm:text-base leading-relaxed list-disc list-inside marker:text-accentIndigo">
+                <li>Managed and led advanced computer training courses, designing structured curriculum, enrollment workflows, and certification delivery.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Projects Section -->
+    <section id="projects" class="py-20 border-t border-borderSlate/60 bg-slate-950/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs sm:text-sm text-accentCyan uppercase tracking-widest mb-2">04. Projects</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Featured Work</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="filterTabs" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-mono bg-accentCyan text-bgBase font-semibold transition-all">
+              All
+            </button>
+            <button data-filter="GenAI & LLMs" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-mono bg-cardSurface border border-borderSlate text-slate-300 hover:border-accentCyan/50 hover:text-white transition-all">
+              GenAI &amp; LLMs
+            </button>
+            <button data-filter="Computer Vision" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-mono bg-cardSurface border border-borderSlate text-slate-300 hover:border-accentCyan/50 hover:text-white transition-all">
+              Computer Vision
+            </button>
+            <button data-filter="Full-Stack AI" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-mono bg-cardSurface border border-borderSlate text-slate-300 hover:border-accentCyan/50 hover:text-white transition-all">
+              Full-Stack AI
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Populated by JS for clean modal data binding) -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 6. Education, Hackathons & Recognition -->
+    <section id="education" class="py-20 border-t border-borderSlate/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs sm:text-sm text-accentCyan uppercase tracking-widest mb-2">05. Education &amp; Recognition</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Academic Foundation &amp; Milestones</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Degree Card -->
+          <div class="reveal lg:col-span-5 p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentCyan/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono bg-accentCyan/10 text-accentCyan border border-accentCyan/20 mb-4">
+                2022 – 2025
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-1">
+                B.E. in Artificial Intelligence &amp; Machine Learning
+              </h3>
+              <p class="text-slate-300 font-medium mb-4">R.V. College of Engineering (RVCE), Bengaluru</p>
+            </div>
+            <div class="pt-4 border-t border-borderSlate flex items-center justify-between text-sm">
+              <span class="text-slate-400">Standing</span>
+              <span class="font-mono text-emerald-400 font-medium">First Class with Distinction</span>
+            </div>
+          </div>
+
+          <!-- Hackathons & Programs -->
+          <div class="reveal lg:col-span-7 p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentIndigo/40 transition-all">
+            <h3 class="font-display text-lg font-bold text-white mb-5 flex items-center gap-2">
+              <svg class="w-5 h-5 text-accentIndigo" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+              Hackathons &amp; Programs
+            </h3>
+            <div class="space-y-4">
+              <div class="p-3.5 rounded-xl bg-bgBase border border-borderSlate">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <p class="font-semibold text-white text-sm sm:text-base">CyberForge Hackathon (Mitigata / HackCulture)</p>
+                  <span class="font-mono text-xs text-accentCyan">Oct 2026</span>
+                </div>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">Submitted PromptShield AI — runtime security gateway for AI applications.</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase border border-borderSlate">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <p class="font-semibold text-white text-sm sm:text-base">AI FOR GOOD 2.0 (HackCulture)</p>
+                  <span class="font-mono text-xs text-accentCyan">May 2026</span>
+                </div>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">Collaborated on impactful AI solutions addressing real-world challenges.</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase border border-borderSlate">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <p class="font-semibold text-white text-sm sm:text-base">Rajiv Gandhi Entrepreneurship Program 2026–27</p>
+                  <span class="font-mono text-xs text-emerald-400">Shortlisted</span>
+                </div>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">Startup Karnataka — Shortlisted for Jury Evaluation Round.</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-bgBase border border-borderSlate">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <p class="font-semibold text-white text-sm sm:text-base">Generative AI Mastermind</p>
+                  <span class="font-mono text-xs text-accentIndigo">Outskill &amp; GrowthSchool</span>
+                </div>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">Completed intensive training on applied GenAI workflows and LLM systems.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section id="contact" class="py-20 border-t border-borderSlate/60 bg-slate-950/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12 text-center lg:text-left">
+          <p class="font-mono text-xs sm:text-sm text-accentCyan uppercase tracking-widest mb-2">06. Contact</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Let's Build Together</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl mx-auto lg:mx-0">
+            Open to AI/ML Engineer, GenAI &amp; Prompt Engineer, and AI Filmmaking opportunities—remote or onsite.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Direct Contact Cards -->
+          <div class="reveal lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <a href="mailto:faiyaz562000@gmail.com" class="p-5 rounded-xl bg-cardSurface border border-borderSlate hover:border-accentCyan/50 transition-all group">
+              <p class="font-mono text-xs text-slate-400 uppercase mb-1">Email</p>
+              <p class="text-white font-semibold text-sm sm:text-base group-hover:text-accentCyan transition-colors break-all">
+                faiyaz562000@gmail.com
+              </p>
+            </a>
+            <a href="tel:+919008644413" class="p-5 rounded-xl bg-cardSurface border border-borderSlate hover:border-accentCyan/50 transition-all group">
+              <p class="font-mono text-xs text-slate-400 uppercase mb-1">Phone</p>
+              <p class="text-white font-semibold text-sm sm:text-base group-hover:text-accentCyan transition-colors">
+                +91-9008644413
+              </p>
+            </a>
+            <a href="https://www.linkedin.com/in/mohammed-faiyaz/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-xl bg-cardSurface border border-borderSlate hover:border-accentCyan/50 transition-all group">
+              <p class="font-mono text-xs text-slate-400 uppercase mb-1">LinkedIn</p>
+              <p class="text-white font-semibold text-sm sm:text-base group-hover:text-accentCyan transition-colors">
+                linkedin.com/in/mohammed-faiyaz/
+              </p>
+            </a>
+            <a href="https://github.com/MOHAMMED-FAIYAZ86900" target="_blank" rel="noopener noreferrer" class="p-5 rounded-xl bg-cardSurface border border-borderSlate hover:border-accentCyan/50 transition-all group">
+              <p class="font-mono text-xs text-slate-400 uppercase mb-1">GitHub</p>
+              <p class="text-white font-semibold text-sm sm:text-base group-hover:text-accentCyan transition-colors">
+                github.com/MOHAMMED-FAIYAZ86900
+              </p>
+            </a>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="reveal lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-cardSurface border border-borderSlate">
+            <form id="contactForm" novalidate class="space-y-5">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-300 mb-1.5">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Your full name"
+                  class="w-full px-4 py-3 rounded-xl bg-bgBase border border-borderSlate text-white placeholder-slate-500 focus:outline-none focus:border-accentCyan focus:ring-1 focus:ring-accentCyan transition-colors text-sm"
+                />
+                <p id="nameError" class="hidden text-xs text-rose-400 mt-1.5">Please enter your name.</p>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+                <input
+          <!-- Direct Contact Form Card (Google Form) -->
+          <div class="reveal lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-cardSurface border border-borderSlate flex flex-col justify-center items-start gap-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accentCyan/10 border border-accentCyan/20 text-accentCyan font-mono text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Quick Inquiry
+            </div>
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Send a Message Directly</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                Have a role, collaboration, or project in mind? Click the button below to open my live Google Contact Form in a new tab and submit your details directly.
+              </p>
+            </div>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfNWuOLSvTVaomzeM_eBqRcDF8TqVpvhuOEK-HbI6Fg-yl4kw/viewform?usp=publish-editor"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-accentIndigo text-bgBase font-semibold text-sm sm:text-base shadow-lg shadow-accentCyan/20 hover:opacity-95 hover:-translate-y-0.5 transition-all"
+            >
+              Open Contact Form
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <p class="text-xs font-mono text-slate-400">
+              Opens in a new tab via Google Forms • Replies typically within 24 hours
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="border-t border-borderSlate py-8 bg-bgBase">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-400 text-center sm:text-left">
+        © 2026 Mohammed Faiyaz. Built with clean HTML, CSS &amp; JS.
+      </p>
+      <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+        <a href="https://www.linkedin.com/in/mohammed-faiyaz/" target="_blank" rel="noopener noreferrer" class="hover:text-accentCyan transition-colors">LinkedIn</a>
+        <a href="https://github.com/MOHAMMED-FAIYAZ86900" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+        <a href="mailto:faiyaz562000@gmail.com" class="hover:text-accentCyan transition-colors">Email</a>
+        <a
+          href="#home"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cardSurface border border-borderSlate text-slate-300 hover:border-accentCyan/50 hover:text-accentCyan transition-all"
+        >
+          Top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-cardSurface border border-borderSlate shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <button
+        id="closeModalBtn"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="modalCategory" class="inline-flex px-3 py-1 rounded-full text-xs font-mono bg-accentCyan/10 text-accentCyan border border-accentCyan/20 mb-3"></span>
+      <h3 id="modalTitle" class="font-display text-2xl font-bold text-white mb-2"></h3>
+      <p id="modalDate" class="font-mono text-xs text-slate-400 mb-5"></p>
+      <p id="modalDescription" class="text-slate-300 leading-relaxed mb-6 text-sm sm:text-base"></p>
+
+      <div class="mb-6">
+        <p class="font-mono text-xs text-slate-400 uppercase mb-2.5">Key Highlights</p>
+        <ul id="modalHighlights" class="space-y-2 text-slate-300 text-sm list-disc list-inside marker:text-accentCyan"></ul>
+      </div>
+
+      <div class="mb-6">
+        <p class="font-mono text-xs text-slate-400 uppercase mb-2.5">Technologies &amp; Stack</p>
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="modalActions" class="flex flex-wrap gap-3 pt-4 border-t border-borderSlate"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div
+    id="toast"
+    role="status"
+    class="fixed bottom-6 right-6 z-50 hidden max-w-sm px-5 py-4 rounded-xl bg-cardSurface border border-emerald-500/40 shadow-2xl text-sm text-white flex items-start gap-3"
+  >
+    <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span>Message prepared! You can also email me directly at <a href="mailto:faiyaz562000@gmail.com" class="text-accentCyan underline">faiyaz562000@gmail.com</a></span>
+  </div>
+
+  <!-- Inline JavaScript -->
+  <script>
+    // Project Data
+    const projects = [
+      {
+        id: 'promptshield',
+        title: 'PromptShield AI Runtime Security Gateway',
+        category: 'GenAI & LLMs',
+        date: 'Oct 2026',
+        summary: 'Runtime security gateway for AI applications. Built and submitted under team name "anomaly detectives" for the CyberForge Hackathon by Mitigata on HackCulture.',
+        highlights: [
+          'Intercepts and inspects prompts before they reach downstream LLMs.',
+          'Built and submitted under team name "anomaly detectives".',
+          'Designed as a modular runtime security layer for modern GenAI apps.'
+        ],
+        tags: ['Python', 'LLM Security', 'FastAPI', 'Prompt Engineering'],
+        link: 'https://github.com/MOHAMMED-FAIYAZ86900',
+        linkLabel: 'View GitHub'
+      },
+      {
+        id: 'doc-agent',
+        title: 'Autonomous AI Document Generation Agent',
+        category: 'GenAI & LLMs',
+        date: '2026',
+        summary: 'End-to-end automated document generation pipeline built with Python, FastAPI, Groq LLM, Docker, and GitHub Actions CI/CD.',
+        highlights: [
+          'Automates structured document generation via fast Groq LLM inference.',
+          'Containerized backend service using Docker for reproducible deployment.',
+          'Includes automated CI/CD checks powered by GitHub Actions.'
+        ],
+        tags: ['Python', 'FastAPI', 'Groq LLM', 'Docker', 'GitHub Actions'],
+        link: 'https://github.com/MOHAMMED-FAIYAZ86900',
+        linkLabel: 'View GitHub'
+      },
+      {
+        id: 'support-agent',
+        title: 'Full-Stack AI Customer Support Agent',
+        category: 'Full-Stack AI',
+        date: 'June 2026',
+        summary: 'Interactive refund and customer support web application powered by React, FastAPI, and Gemini 2.5 Flash (Workpodd Technical Assessment).',
+        highlights: [
+          'Clean full-stack architecture connecting a React UI to a FastAPI backend.',
+          'Integrates Gemini 2.5 Flash for conversational refund & support workflows.',
+          'Built as part of the Workpodd Technical Assessment.'
+        ],
+        tags: ['React', 'FastAPI', 'Gemini 2.5 Flash', 'REST APIs'],
+        link: 'https://github.com/MOHAMMED-FAIYAZ86900',
+        linkLabel: 'View GitHub'
+      },
+      {
+        id: 'cnn-prediction',
+        title: 'Multi-Task Gender, Age & Emotion Prediction CNN',
+        category: 'Computer Vision',
+        date: 'July 2026',
+        summary: 'Multi-task Convolutional Neural Network trained on the FER2013 and UTKFace datasets, covering image preprocessing, architecture design, training, and evaluation in Python.',
+        highlights: [
+          'Multi-task architecture predicting gender, age, and facial emotion simultaneously.',
+          'Trained and evaluated on FER2013 and UTKFace benchmark datasets.',
+          'End-to-end Python pipeline including preprocessing and performance metrics.'
+        ],
+        tags: ['Python', 'CNNs', 'Computer Vision', 'FER2013', 'UTKFace'],
+        link: 'https://github.com/MOHAMMED-FAIYAZ86900',
+        linkLabel: 'View GitHub'
+      },
+      {
+        id: 'storytv-film',
+        title: 'Multi-Shot AI Filmmaking Pipeline',
+        category: 'GenAI & LLMs',
+        date: 'Dec 2026',
+        summary: 'Complete 11-shot sequential AI video project (Shot01.mp4 – Shot11.mp4) featuring consistent character/prop reference sheets and full production logs (StoryTV AI Film Maker Test).',
+        highlights: [
+          '11 cohesive sequential AI video clips (Shot01.mp4 – Shot11.mp4).',
+          'Consistent character and prop reference sheets for visual continuity.',
+          'Full production logs: Shot List, Direction Note, Generation Log & Self Review.'
+        ],
+        tags: ['AI Video', 'Structured Prompting', 'Reference Sheets', 'Production Logs'],
+        link: 'https://drive.google.com/drive/folders/1Z8N2wfH-epGBQIGDnKQIA1O6nioemhjp?usp=sharing',
+        linkLabel: 'Open AI Film Drive Portfolio'
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      projectsGrid.innerHTML = filtered.map(p => `
+        <article
+          class="group p-6 rounded-2xl bg-cardSurface border border-borderSlate hover:border-accentCyan/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+          data-project-id="${p.id}"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-bgBase border border-borderSlate text-accentCyan">
+                ${p.category}
+              </span>
+              <span class="font-mono text-xs text-slate-500">${p.date}</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white group-hover:text-accentCyan transition-colors mb-2.5">
+              ${p.title}
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              ${p.summary}
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${p.tags.map(tag => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-800/70 text-slate-300">${tag}</span>`).join('')}
+            </div>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 text-xs font-mono text-accentCyan group-hover:translate-x-1 transition-transform"
+            >
+              View Details →
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click listeners for modal
+      projectsGrid.querySelectorAll('[data-project-id]').forEach(card => {
+        card.addEventListener('click', () => {
+          const project = projects.find(item => item.id === card.dataset.projectId);
+          if (project) openModal(project);
+        });
+      });
+    }
+
+    // Filter tabs logic
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-accentCyan', 'text-bgBase', 'font-semibold');
+          b.classList.add('bg-cardSurface', 'border', 'border-borderSlate', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-accentCyan', 'text-bgBase', 'font-semibold');
+        btn.classList.remove('bg-cardSurface', 'border', 'border-borderSlate', 'text-slate-300');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal logic
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal(project) {
+      document.getElementById('modalCategory').textContent = project.category;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalDate').textContent = project.date;
+      document.getElementById('modalDescription').textContent = project.summary;
+      document.getElementById('modalHighlights').innerHTML = project.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('modalTags').innerHTML = project.tags.map(t =>
+        `<span class="px-3 py-1 rounded-full text-xs font-mono bg-bgBase border border-borderSlate text-slate-200">${t}</span>`
+      ).join('');
+      document.getElementById('modalActions').innerHTML = `
+        <a href="${project.link}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentIndigo text-bgBase font-semibold text-sm hover:opacity-95 transition-opacity">
+          ${project.linkLabel}
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Mobile Menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isOpen);
+      menuIconClose.classList.toggle('hidden', isOpen);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Active Nav Highlight on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (window.scrollY >= top) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    // Initial render
+    renderProjects('all');
+  </script>
+</body>
+</html>
